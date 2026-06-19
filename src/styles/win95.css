@@ -1,0 +1,487 @@
+/* Windows 95 Custom Theme for TDAPP */
+@import '98.css';
+
+:root {
+  /* Win95 Color Palette */
+  --win95-bg: #c0c0c0;
+  --win95-window-bg: #c0c0c0;
+  --win95-title-active: linear-gradient(90deg, #000080, #1084d0);
+  --win95-title-inactive: linear-gradient(90deg, #808080, #c0c0c0);
+  --win95-border-light: #ffffff;
+  --win95-border-dark: #808080;
+  --win95-border-darker: #000000;
+  --win95-teal: #008080;
+  --win95-text: #000000;
+  --win95-text-disabled: #808080;
+  --win95-highlight: #000080;
+  --win95-highlight-text: #ffffff;
+
+  /* TDAH-specific colors */
+  --tdah-focus: #ff6b35;
+  --tdah-calm: #7bc950;
+  --tdah-energy: #ffd23f;
+  --tdah-rest: #a855f7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Pixelated MS Sans Serif', 'MS Sans Serif', 'Segoe UI', Tahoma, sans-serif;
+  font-size: 12px;
+  background: var(--win95-teal);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Desktop Background Pattern */
+.desktop {
+  background: var(--win95-teal);
+  min-height: 100vh;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Window Styles */
+.window {
+  background: var(--win95-window-bg);
+  box-shadow:
+    inset -1px -1px var(--win95-border-darker),
+    inset 1px 1px var(--win95-border-light),
+    inset -2px -2px var(--win95-border-dark),
+    inset 2px 2px var(--win95-window-bg);
+  padding: 3px;
+  margin: 4px;
+}
+
+.window.fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 48px;
+  margin: 0;
+  border-radius: 0;
+}
+
+.title-bar {
+  background: var(--win95-title-active);
+  padding: 3px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.title-bar-text {
+  color: white;
+  font-weight: bold;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.title-bar-controls {
+  display: flex;
+  gap: 2px;
+}
+
+.title-bar-controls button {
+  min-width: 16px;
+  min-height: 14px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Window Body */
+.window-body {
+  padding: 8px;
+  background: var(--win95-window-bg);
+}
+
+/* Status Bar */
+.status-bar {
+  display: flex;
+  gap: 2px;
+  margin-top: 8px;
+}
+
+.status-bar-field {
+  flex: 1;
+  padding: 2px 4px;
+  font-size: 11px;
+  box-shadow:
+    inset -1px -1px var(--win95-border-light),
+    inset 1px 1px var(--win95-border-dark);
+}
+
+/* Taskbar */
+.taskbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  background: var(--win95-bg);
+  box-shadow:
+    inset 0 1px var(--win95-border-light),
+    inset 0 2px var(--win95-window-bg);
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  gap: 4px;
+  z-index: 9999;
+}
+
+.start-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  font-weight: bold;
+  min-width: auto;
+}
+
+.start-button::before {
+  content: '🪟';
+  font-size: 16px;
+}
+
+.taskbar-apps {
+  display: flex;
+  gap: 2px;
+  flex: 1;
+  overflow-x: auto;
+}
+
+.taskbar-app {
+  min-width: 100px;
+  max-width: 150px;
+  text-align: left;
+  font-size: 11px;
+  padding: 2px 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.taskbar-app.active {
+  box-shadow:
+    inset 1px 1px var(--win95-border-dark),
+    inset -1px -1px var(--win95-border-light);
+}
+
+.taskbar-clock {
+  padding: 4px 8px;
+  box-shadow:
+    inset -1px -1px var(--win95-border-light),
+    inset 1px 1px var(--win95-border-dark);
+  font-size: 11px;
+  min-width: 60px;
+  text-align: center;
+}
+
+/* Custom Button Styles */
+button, .button {
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+button:active:not(:disabled) {
+  box-shadow:
+    inset 1px 1px var(--win95-border-dark),
+    inset -1px -1px var(--win95-border-light);
+}
+
+/* Progress Bar */
+.progress-container {
+  width: 100%;
+  height: 20px;
+  box-shadow:
+    inset -1px -1px var(--win95-border-light),
+    inset 1px 1px var(--win95-border-dark);
+  background: var(--win95-window-bg);
+  padding: 2px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--win95-highlight) 0px,
+    var(--win95-highlight) 8px,
+    transparent 8px,
+    transparent 10px
+  );
+  transition: width 0.3s ease;
+}
+
+/* Field Groups */
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+
+.field-row-stacked {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-bottom: -2px;
+  position: relative;
+  z-index: 1;
+}
+
+.tab {
+  padding: 4px 12px;
+  background: var(--win95-bg);
+  border: none;
+  box-shadow:
+    inset -1px 0 var(--win95-border-dark),
+    inset 1px 1px var(--win95-border-light),
+    inset -2px 0 var(--win95-border-darker),
+    inset 2px 2px var(--win95-window-bg);
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.tab.active {
+  background: var(--win95-window-bg);
+  position: relative;
+  z-index: 2;
+  box-shadow:
+    inset -1px 0 var(--win95-border-dark),
+    inset 1px 1px var(--win95-border-light),
+    inset -2px 0 var(--win95-border-darker),
+    inset 2px 2px var(--win95-window-bg),
+    0 2px 0 var(--win95-window-bg);
+}
+
+.tab-content {
+  padding: 12px;
+  background: var(--win95-window-bg);
+  box-shadow:
+    inset -1px -1px var(--win95-border-darker),
+    inset 1px 1px var(--win95-border-light),
+    inset -2px -2px var(--win95-border-dark),
+    inset 2px 2px var(--win95-window-bg);
+}
+
+/* Lists */
+.list-container {
+  background: white;
+  box-shadow:
+    inset -1px -1px var(--win95-border-light),
+    inset 1px 1px var(--win95-border-dark);
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.list-item {
+  padding: 4px 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.list-item:hover {
+  background: var(--win95-highlight);
+  color: var(--win95-highlight-text);
+}
+
+.list-item.selected {
+  background: var(--win95-highlight);
+  color: var(--win95-highlight-text);
+}
+
+/* Text Areas */
+textarea {
+  font-family: 'Fixedsys', 'Consolas', monospace;
+  font-size: 12px;
+  padding: 4px;
+  resize: vertical;
+  box-shadow:
+    inset -1px -1px var(--win95-border-light),
+    inset 1px 1px var(--win95-border-dark);
+}
+
+/* Input Fields */
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"] {
+  font-family: inherit;
+  font-size: 12px;
+  padding: 2px 4px;
+  box-shadow:
+    inset -1px -1px var(--win95-border-light),
+    inset 1px 1px var(--win95-border-dark);
+}
+
+/* Checkboxes & Radio */
+input[type="checkbox"],
+input[type="radio"] {
+  margin-right: 4px;
+}
+
+/* Fieldset */
+fieldset {
+  border: none;
+  box-shadow:
+    inset -1px -1px var(--win95-border-light),
+    inset 1px 1px var(--win95-border-dark),
+    inset -2px -2px var(--win95-window-bg),
+    inset 2px 2px var(--win95-border-dark);
+  padding: 12px;
+  margin: 8px 0;
+}
+
+legend {
+  padding: 0 4px;
+  background: var(--win95-window-bg);
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background: repeating-conic-gradient(
+    var(--win95-bg) 0% 25%,
+    white 0% 50%
+  ) 50% / 2px 2px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--win95-bg);
+  box-shadow:
+    inset -1px -1px var(--win95-border-dark),
+    inset 1px 1px var(--win95-border-light);
+}
+
+::-webkit-scrollbar-button {
+  background: var(--win95-bg);
+  box-shadow:
+    inset -1px -1px var(--win95-border-dark),
+    inset 1px 1px var(--win95-border-light);
+  display: block;
+  height: 16px;
+  width: 16px;
+}
+
+/* Icons */
+.icon-16 {
+  width: 16px;
+  height: 16px;
+  image-rendering: pixelated;
+}
+
+.icon-32 {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+}
+
+/* Animations - subtle for ADHD */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes pulse-gentle {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+.pulse {
+  animation: pulse-gentle 2s ease-in-out infinite;
+}
+
+/* Focus states for accessibility */
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 1px dotted var(--win95-text);
+  outline-offset: -4px;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 480px) {
+  .taskbar {
+    height: 56px;
+    padding: 4px 8px;
+  }
+
+  .start-button {
+    padding: 4px 8px;
+  }
+
+  .taskbar-app {
+    min-width: 80px;
+  }
+
+  .window-body {
+    padding: 12px;
+  }
+
+  button {
+    min-height: 32px;
+    padding: 4px 12px;
+  }
+}
+
+/* Safe area for mobile notches */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .taskbar {
+    padding-bottom: calc(4px + env(safe-area-inset-bottom));
+    height: calc(48px + env(safe-area-inset-bottom));
+  }
+
+  .desktop {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Dark mode support - optional */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --win95-bg: #1a1a2e;
+    --win95-window-bg: #16213e;
+    --win95-text: #e0e0e0;
+    --win95-border-light: #4a4a6a;
+    --win95-border-dark: #0a0a14;
+    --win95-teal: #0f3460;
+  }
+}

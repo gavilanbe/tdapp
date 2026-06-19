@@ -1,0 +1,77 @@
+version: '3.8'
+
+services:
+  # TDAPP Frontend (PWA)
+  tdapp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    labels:
+      - "app=tdapp"
+      - "component=frontend"
+
+  # Ollama AI Backend
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+      - ./ollama:/ollama-config
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+      - OLLAMA_ORIGINS=*
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    labels:
+      - "app=tdapp"
+      - "component=ai-backend"
+
+  # Ollama Model Setup (runs once)
+  ollama-setup:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    volumes:
+      - ./ollama:/ollama-config
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        echo "Setting up TDAPP Coach model..."
+        ollama pull phi3:mini
+        cd /ollama-config && ollama create tdapp-coach -f Modelfile
+        echo "Setup complete!"
+    environment:
+      - OLLAMA_HOST=ollama:11434
+    profiles:
+      - setup
+
+volumes:
+  ollama_data:
+    driver: local
+
+networks:
+  default:
+    name: tdapp-network
